@@ -16,8 +16,14 @@ Token tokens[1000];
 int token_count = 0;
 
 void add_token(const char* type, const char* lexeme) {
-    strncpy(tokens[token_count].type, type, 29);
-    strncpy(tokens[token_count].lexeme, lexeme, 99);
+    if (token_count >= (int)(sizeof(tokens) / sizeof(tokens[0]))) {
+        fprintf(stderr, "Error: token capacity exceeded at line %d\n", line_num);
+        exit(EXIT_FAILURE);
+    }
+    strncpy(tokens[token_count].type, type, sizeof(tokens[token_count].type) - 1);
+    tokens[token_count].type[sizeof(tokens[token_count].type) - 1] = '\0';
+    strncpy(tokens[token_count].lexeme, lexeme, sizeof(tokens[token_count].lexeme) - 1);
+    tokens[token_count].lexeme[sizeof(tokens[token_count].lexeme) - 1] = '\0';
     tokens[token_count].line = line_num;
     token_count++;
 }
