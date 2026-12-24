@@ -15,7 +15,15 @@ A collection of practical exercises from the Compiler Construction course (BCS, 
 
 The sample C files are lexer inputs, not standalone applications. Questions, exam sheets, generated code and original binaries are intentionally omitted.
 
-## Build and run
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/Compiler-Construction-Practice.git
+cd Compiler-Construction-Practice
+```
+
 
 Requirements: GNU Flex (2.6.4 tested), a C compiler such as GCC, GNU Make, and Python 3 for the regression tests. On Debian/Ubuntu, for example:
 
